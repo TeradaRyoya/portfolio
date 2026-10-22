@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ryoya Terada | Webデザイン・フロントエンド ポートフォリオ</title>
+  <meta name="description" content="寺田凌也のポートフォリオ。使う人に合わせて、見た目も使いやすさも設計します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-home">
+
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header" data-theme="light">
+    <div class="container site-header__inner">
+      <a href="index.html" class="site-header__logo">Ryoya Terada</a>
+      <nav class="site-nav" aria-label="メインメニュー">
+        <ul>
+          <li><a href="works/index.html">WORKS</a></li>
+          <li><a href="about/index.html">ABOUT</a></li>
+          <li><a class="mail-link" href="mailto:teraryou10@gmail.com"><span class="mail-link__full">teraryou10@gmail.com</span><span class="mail-link__short">MAIL</span> →</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container home-head">
+      <h1 class="home-head__catch title">Design that <strong>fits</strong> its users.</h1>
+      <p class="home-head__lead">使う人に合わせて、見た目も使いやすさも設計する。</p>
+    </div>
+
+    <!-- コンタクトシート：1行＝1作品。行の最初のマスに作品名、残りに横長（2.39:1）の画像 -->
+    <section id="works" class="sheet" aria-labelledby="works-title">
+      <h2 id="works-title" class="visually-hidden">作品</h2>
+      <ul class="sheet__list" data-pan-list>
+        <li class="sheet__row" data-pan-item>
+          <a class="sheet__link" href="works/noctra/index.html">
+            <div class="sheet__title">
+              <p class="scene"><span class="scene__en">SCENE 01</span><span class="scene__ja">Webサイト</span></p>
+              <h3 class="sheet__name title">NOCTRA</h3>
+              <p class="sheet__desc">高級輸入車ディーラーのWebサイト</p>
+              <p class="sheet__origin">学校の課題・個人制作</p>
+              <span class="sheet__more">作品を見る <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+            <div class="sheet__image still still--pan" data-pan><img src="assets/images/works/noctra/full.jpg" alt="NOCTRAのWebサイト"></div>
+          </a>
+        </li>
+        <li class="sheet__row" data-pan-item>
+          <a class="sheet__link" href="works/manabi/index.html">
+            <div class="sheet__title">
+              <p class="scene"><span class="scene__en">SCENE 02</span><span class="scene__ja">Webサイト</span></p>
+              <h3 class="sheet__name title">Manabi no Digital Kobo</h3>
+              <p class="sheet__desc">シニア向けスマホ・パソコン教室のWebサイト</p>
+              <p class="sheet__origin">学校の課題・個人制作</p>
+              <span class="sheet__more">作品を見る <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+            <div class="sheet__image still still--pan" data-pan><img src="assets/images/works/manabi/full.jpg" alt="まなびのデジタル工房のWebサイト"></div>
+          </a>
+        </li>
+        <li class="sheet__row" data-pan-item>
+          <a class="sheet__link" href="works/nuitokurasu/index.html">
+            <div class="sheet__title">
+              <p class="scene"><span class="scene__en">SCENE 03</span><span class="scene__ja">アプリ・ポスター</span></p>
+              <h3 class="sheet__name title">Nui to Kurasu</h3>
+              <p class="sheet__desc">ぬいぐるみと暮らす健康習慣アプリ</p>
+              <p class="sheet__origin">学内イベント・6人チーム・グランプリ</p>
+              <span class="sheet__more">作品を見る <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+            <div class="sheet__image still still--pan" data-pan style="--still-bg:#BFD3E6"><img class="pan-cover" src="assets/images/works/nuitokurasu/cover.jpg" alt=""><img src="assets/images/works/nuitokurasu/flyer.jpg" alt="ぬいとくらすの紹介ポスター"></div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="about" class="container statement" aria-labelledby="about-title">
+      <div class="heading">
+        <h2 id="about-title" class="title">About</h2>
+        <span class="heading__ja">自己紹介</span>
+      </div>
+      <div class="statement__body">
+        <p>寺田 凌也です。Webデザインとフロントエンドを学んでいます。</p>
+        <p>デザインを考えるときは、まず「誰が使うのか」を思い浮かべるところから始めます。高級車を探す人と、パソコンが苦手なシニアとでは、心地よい色も、読みやすい文字の大きさも違うからです。見た目だけでなく、迷わず使えるかどうかまで、自分の手でコードにして確かめています。</p>
+        <a class="text-link" href="about/index.html">自己紹介を読む <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end-credits">
+    <div class="container">
+      <dl class="credits">
+        <div><dt>DESIGN &amp; CODING</dt><dd>Ryoya Terada</dd></div>
+        <div><dt>TYPEFACES</dt><dd><span>Antonio</span> / <span>Zen Kaku Gothic New</span> / <span>IBM Plex Mono</span></dd></div>
+        <div><dt>BUILT WITH</dt><dd>HTML / CSS / JavaScript</dd></div>
+      </dl>
+      <div class="end-credits__contact">
+        <p class="end-credits__contact-label">CONTACT</p>
+        <a class="end-credits__mail" href="mailto:teraryou10@gmail.com">teraryou10@gmail.com</a>
+      </div>
+      <div class="end-credits__bottom">
+        <p>&copy; 2026 Ryoya Terada</p>
+        <ul>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="works/index.html">作品一覧</a></li>
+          <li><a href="about/index.html">自己紹介</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

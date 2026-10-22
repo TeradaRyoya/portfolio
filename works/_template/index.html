@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<!--
+  新しい作品のひな形（公開しないページ）
+  1. works/_template フォルダごとコピーし、フォルダ名を作品のURL名（英字）に変える
+  2. 画像を assets/images/works/作品名/ に入れる
+  3. このファイルの title・description・本文・画像のパスを書き換える
+  4. works/index.html（作品一覧）とトップ（index.html）に作品カードを追加する
+  5. 前の作品の「次の作品へ」のリンク先を、新しい作品に変える
+  注釈の点の位置は style="--x:◯%;--y:◯%"（画像の左上からの割合）で指定する
+-->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>NOCTRA | Ryoya Terada</title>
+  <meta name="description" content="世界の高級車を扱う架空のディーラーのサイト。「静けさ」で上質さを伝えることを目指しました。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:wght@600&family=Zen+Old+Mincho:wght@500&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header" data-theme="light">
+    <div class="container site-header__inner">
+      <a href="../../index.html" class="site-header__logo">Ryoya Terada</a>
+      <nav class="site-nav" aria-label="メインメニュー">
+        <ul>
+          <li><a href="../../works/index.html" aria-current="page">WORKS</a></li>
+          <li><a href="../../about/index.html">ABOUT</a></li>
+          <li><a class="mail-link" href="mailto:teraryou10@gmail.com"><span class="mail-link__full">teraryou10@gmail.com</span><span class="mail-link__short">MAIL</span> →</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container detail-top">
+      <div class="key-visual">
+        <div class="still"><img src="../../assets/images/works/noctra/thumb.jpg" alt="NOCTRAのメインビジュアル"></div>
+      </div>
+      <div class="detail-title">
+          <h1 class="title">NOCTRA</h1>
+          <p class="detail-head__ja">高級輸入車ディーラーのWebサイト</p>
+      </div>
+    </div>
+
+    <div class="container detail-info">
+        <p class="detail-head__lead">世界の高級車を扱う架空のディーラーのWebサイトです。学校の課題として、デザインからコーディングまで一人で制作しました。</p>
+        <dl class="facts">
+          <div><dt>制作の経緯</dt><dd>学校の課題（架空の店舗）</dd></div>
+          <div><dt>体制</dt><dd>個人制作</dd></div>
+          <div><dt>担当</dt><dd>デザイン／コーディング</dd></div>
+          <div><dt>制作期間</dt><dd><span class="todo">制作期間</span></dd></div>
+          <div><dt>使用技術</dt><dd>HTML / CSS / JavaScript</dd></div>
+          <div><dt>対応環境</dt><dd>PC</dd></div>
+          <div><dt>公開URL</dt><dd><a href="https://noctra.ryoya25kdgn.workers.dev/" target="_blank" rel="noopener">noctra.ryoya25kdgn.workers.dev</a><small>PCでの閲覧を想定しています（別タブで開きます）</small></dd></div>
+          <!-- GitHubで公開している場合だけ残す -->
+          <div><dt>コード</dt><dd><a href="https://github.com/TeradaRyoya/リポジトリ名" target="_blank" rel="noopener">github.com/TeradaRyoya/リポジトリ名</a><small>GitHub（別タブで開きます）</small></dd></div>
+        </dl>
+    </div>
+
+    <section class="container chapter">
+      <div class="chapter__head">
+        <h2 class="chapter__title">コンセプト</h2>
+        <p class="chapter__lead chapter__lead--concept">Luxury in Silence.<br>静けさで、上質さを伝える。</p>
+      </div>
+      <div class="concept">
+        <p class="concept__summary">見せびらかすための車ではなく、自分のために選ぶ一台。</p>
+        <div class="prose">
+          <p>ターゲットは35〜45歳の経営者やクリエイター、専門職の人たちです。建築やデザインが好きで、見た目の派手さより質の高さを大切にする人を想定しました。</p>
+          <p>こうした人は、大きな売り文句より、ブランドの品格や信頼感で店を選ぶと考えました。そこで「夜」を意味する店名から、夜のショールームのような暗く落ち着いたトーンを選び、情報を詰め込まずに写真と余白で語る構成にしています。</p>
+          <p><span class="todo">企画段階（シルバー×青、サンセリフ体）から、完成版（ゴールド、セリフ体・明朝体）に変えた理由を追記</span></p>
+        </div>
+      </div>
+    </section>
+    <section class="container chapter">
+      <div class="chapter__head">
+        <h2 class="chapter__title">画面ごとの工夫</h2>
+      </div>
+      <figure class="annot" data-halo="false">
+        <div class="annot__media">
+          <img src="../../assets/images/works/noctra/hero.jpg" alt="NOCTRAのファーストビュー" loading="lazy">
+          <span class="annot__pt" data-k="1" style="--x:13%;--y:6%">1</span>
+          <span class="annot__pt" data-k="2" style="--x:60%;--y:40%">2</span>
+          <span class="annot__pt" data-k="3" style="--x:22%;--y:92%">3</span>
+        </div>
+        <ol class="annot__notes">
+          <li class="annot__note" data-k="1">
+            <h4>ロゴは文字の間を広く取る</h4>
+            <p>文字の間の余白で、急がない落ち着いた印象をつくりました。</p>
+          </li>
+          <li class="annot__note" data-k="2">
+            <h4>最初の画面には文字を置かない</h4>
+            <p>情報より印象で選ぶ人のために、まず車の美しさだけが目に入るようにしました。</p>
+          </li>
+          <li class="annot__note" data-k="3">
+            <h4>コピーは写真のあとに</h4>
+            <p>写真を見たあとに「あなたにふさわしい一台と出会う」と言葉で背中を押す順番にしました。</p>
+          </li>
+        </ol>
+        <svg class="annot__lines" aria-hidden="true"></svg>
+      </figure>
+      <figure class="annot annot--flip" data-halo="false">
+        <div class="annot__media">
+          <img src="../../assets/images/works/noctra/stocks.jpg" alt="NOCTRAの在庫車両一覧" loading="lazy">
+          <span class="annot__pt" data-k="1" style="--x:40%;--y:8.5%">1</span>
+          <span class="annot__pt" data-k="2" style="--x:29%;--y:32%">2</span>
+          <span class="annot__pt" data-k="3" style="--x:17%;--y:51%">3</span>
+        </div>
+        <ol class="annot__notes">
+          <li class="annot__note" data-k="1">
+            <h4>金色は見出しの線だけに</h4>
+            <p>アクセントの金色を使う場所を絞り、高級感が派手さに変わらないようにしました。</p>
+          </li>
+          <li class="annot__note" data-k="2">
+            <h4>写真を大きく、余白を広く</h4>
+            <p>車そのものが主役になるよう、カードの大半を写真にしました。</p>
+          </li>
+          <li class="annot__note" data-k="3">
+            <h4>情報は年式と走行距離だけ</h4>
+            <p>最初に知りたい2つに絞り、一覧で比べやすくしました。</p>
+          </li>
+        </ol>
+        <svg class="annot__lines" aria-hidden="true"></svg>
+      </figure>
+      <figure class="annot" data-halo="false">
+        <div class="annot__media">
+          <img src="../../assets/images/works/noctra/service.jpg" alt="NOCTRAのサービス紹介" loading="lazy">
+          <span class="annot__pt" data-k="1" style="--x:66%;--y:11%">1</span>
+          <span class="annot__pt" data-k="2" style="--x:26%;--y:22%">2</span>
+          <span class="annot__pt" data-k="3" style="--x:78%;--y:30%">3</span>
+        </div>
+        <ol class="annot__notes">
+          <li class="annot__note" data-k="1">
+            <h4>日本語の見出しは明朝体</h4>
+            <p>ラグジュアリーブランドらしい、品のある印象にしました。</p>
+          </li>
+          <li class="annot__note" data-k="2">
+            <h4>写真と文章を左右交互に</h4>
+            <p>3つのサービスを交互に並べ、長い文章でもリズムよく読めるようにしました。</p>
+          </li>
+          <li class="annot__note" data-k="3">
+            <h4>本文は行間を広めに</h4>
+            <p>暗い背景でも読み疲れしないよう、行間をゆったり取りました。</p>
+          </li>
+        </ol>
+        <svg class="annot__lines" aria-hidden="true"></svg>
+      </figure>
+    </section>
+    <section class="container chapter">
+      <div class="chapter__head">
+        <h2 class="chapter__title">配色と書体</h2>
+        <p class="chapter__lead">黒の階調と、一点の金色</p>
+      </div>
+      <div class="specimen">
+        <div>
+          <ul class="swatches">
+            <li class="swatch"><div class="swatch__chip" style="background:#222222"></div><b>背景</b>#222222</li>
+            <li class="swatch"><div class="swatch__chip" style="background:#252525"></div><b>パネル</b>#252525</li>
+            <li class="swatch"><div class="swatch__chip" style="background:#E1E1E1"></div><b>文字</b>#E1E1E1</li>
+            <li class="swatch"><div class="swatch__chip" style="background:#E2BB7B"></div><b>金色</b>#E2BB7B</li>
+            <li class="swatch"><div class="swatch__chip" style="background:#0077BE"></div><b>ボタン</b>#0077BE</li>
+          </ul>
+          <p class="specimen__note">真っ黒ではない #222 を背景にし、パネルに少し明るい黒を重ねて奥行きを出しました。押せるボタンにだけ青を使い、押せる場所がひと目で分かるようにしています。</p>
+        </div>
+        <div class="typeset">
+            <div class="typeset__item"><p class="typeset__sample" style="font-family:'Cormorant Garamond',serif">CAR STOCKS</p><p class="typeset__name">Cormorant Garamond — 英字の見出し</p></div>
+            <div class="typeset__item"><p class="typeset__sample" style="font-family:'Zen Old Mincho',serif">一台と出会う</p><p class="typeset__name">Zen Old Mincho — 日本語の見出し</p></div>
+            <div class="typeset__item"><p class="typeset__sample" style="font-family:'Roboto Condensed',sans-serif;font-weight:700">052-123-4567</p><p class="typeset__name">Roboto Condensed — 電話番号などの数字</p></div>
+          </div>
+      </div>
+    </section>
+    <section class="container chapter">
+      <div class="chapter__head">
+        <h2 class="chapter__title">実装</h2>
+        <p class="chapter__lead">ライブラリに頼らず、JavaScriptで書く</p>
+      </div>
+      <div class="prose">
+        <h3>ニュースのカルーセル</h3>
+        <p>4秒ごとの自動再生と、ドットでの切り替えに対応しました。ドットは記事の数に合わせて自動で作り、最後の記事で右側に空白ができないよう、動く量に上限を設けています。画面幅が変わったときは位置を計算し直します。</p>
+        <h3>お問い合わせのモーダル</h3>
+        <p>「入力 → 確認 → 送信完了」の3つの段階を、ページを移動せずにモーダルの中で完結させました。</p>
+        <h3>CSS変数での管理</h3>
+        <p>色と書体をすべてCSS変数で管理し、デザインをそろえたまま修正しやすいコードにしました。</p>
+      </div>
+    </section>
+    <section class="container chapter">
+      <div class="chapter__head">
+        <h2 class="chapter__title">ページ全体</h2>
+      </div>
+      <div class="browser">
+        <div class="browser__bar"><i></i><i></i><i></i><span>noctra.ryoya25kdgn.workers.dev</span></div>
+        <div class="browser__view"><img src="../../assets/images/works/noctra/full.jpg" alt="NOCTRAのページ全体" loading="lazy"></div>
+      </div>
+      <p>枠の中をスクロールすると、ページ全体を見られます。</p>
+    </section>
+    <section class="container chapter">
+      <div class="chapter__head">
+        <h2 class="chapter__title">振り返り</h2>
+      </div>
+      <div class="prose">
+        <p>暗い背景では、文字や写真の見え方の調整が難しく、黒の階調や金色の量を何度も見直しました。足し算ではなく引き算で高級感をつくることを学んだ制作です。</p>
+        <p>このサイトはPCでの閲覧を想定して作ったため、スマホでは表示が崩れます。<span class="todo">今ならスマホではどう設計するか（例：在庫車両を1列にして写真を画面幅いっぱいに見せる）を自分の言葉で追記</span></p>
+      </div>
+    </section>
+
+    <section class="container other-works" aria-labelledby="other-works-title">
+      <div class="other-works__head">
+        <h2 id="other-works-title" class="chapter__title">ほかの作品</h2>
+        <a class="text-link" href="../index.html">作品一覧を見る <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="other-works__list">
+        <li>
+          <a class="work-card" href="../manabi/index.html">
+            <div class="still"><img src="../../assets/images/works/manabi/thumb.jpg" alt="まなびのデジタル工房のトップ画面" loading="lazy"></div>
+            <div class="work-card__body">
+              <p class="scene"><span class="scene__en">SCENE 02</span><span class="scene__ja">Webサイト</span></p>
+              <h3 class="work-card__title title">Manabi no Digital Kobo</h3>
+              <p class="work-card__desc">シニア向けスマホ・パソコン教室のWebサイト</p>
+              <p class="work-card__origin">学校の課題・個人制作</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="work-card" href="../nuitokurasu/index.html">
+            <div class="still still--poster" style="--still-bg:#BFD3E6"><img src="../../assets/images/works/nuitokurasu/flyer.jpg" alt="ぬいとくらすの紹介ポスター" loading="lazy"></div>
+            <div class="work-card__body">
+              <p class="scene"><span class="scene__en">SCENE 03</span><span class="scene__ja">アプリ・ポスター</span></p>
+              <h3 class="work-card__title title">Nui to Kurasu</h3>
+              <p class="work-card__desc">ぬいぐるみと暮らす健康習慣アプリ</p>
+              <p class="work-card__origin">学内イベント・6人チーム・グランプリ</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="end-credits">
+    <div class="container">
+      <dl class="credits">
+        <div><dt>DESIGN &amp; CODING</dt><dd>Ryoya Terada</dd></div>
+        <div><dt>TYPEFACES</dt><dd><span>Antonio</span> / <span>Zen Kaku Gothic New</span> / <span>IBM Plex Mono</span></dd></div>
+        <div><dt>BUILT WITH</dt><dd>HTML / CSS / JavaScript</dd></div>
+      </dl>
+      <div class="end-credits__contact">
+        <p class="end-credits__contact-label">CONTACT</p>
+        <a class="end-credits__mail" href="mailto:teraryou10@gmail.com">teraryou10@gmail.com</a>
+      </div>
+      <div class="end-credits__bottom">
+        <p>&copy; 2026 Ryoya Terada</p>
+        <ul>
+          <li><a href="../../index.html">トップ</a></li>
+          <li><a href="../../works/index.html">作品一覧</a></li>
+          <li><a href="../../about/index.html">自己紹介</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+</body>
+</html>
