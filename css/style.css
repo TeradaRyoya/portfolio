@@ -312,57 +312,174 @@ ul, ol { padding: 0; list-style: none; }
   padding: 0 .3em;
 }
 
-/* ----------------------------------------------------------
-   5. Top
----------------------------------------------------------- */
-/* ヘッダー部分：キャッチコピーは小さめにまとめ、すぐ下から作品を見せる */
-.home-head {
-  padding-top: calc(var(--header-h) + clamp(40px, 6vw, 80px));
-  padding-bottom: clamp(32px, 4vw, 56px);
+/* スキルの強さ（習熟度）メーター：5段階。塗られたマスの数がレベル */
+.meter { display: inline-flex; gap: 4px; flex-shrink: 0; }
+.meter i { width: 18px; height: 6px; border-radius: 1px; background: var(--color-line); }
+.meter i.is-on { background: var(--color-accent); }
+
+/* 強みのラベル：主要スキルは墨色の面、姿勢（AI）は銅色の線 */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  padding: 6px 14px;
+  border: 1px solid var(--color-ink);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
 }
-.home-head__catch { font-size: clamp(48px, 7.2vw, 112px); }
-.home-head__lead {
-  margin-top: 16px;
-  font-size: clamp(16px, 1.6vw, 20px);
+.chip--main,
+.chip--outline { padding: 8px 16px; font-size: 14px; font-weight: 700; }
+.chip--main { background: var(--color-ink); color: var(--color-surface); }
+.chip--outline { border-color: var(--color-accent); color: var(--color-accent); }
+
+.tag {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: 12px;
   font-weight: 500;
 }
 
-/* コンタクトシート（フィルムのベタ焼き）：1行＝1作品。細い墨色の線をコマ枠に見立てる */
-.sheet { border-top: 1px solid var(--color-ink); }
-.sheet__row { border-bottom: 1px solid var(--color-ink); }
-.sheet__link {
+/* ----------------------------------------------------------
+   5. Top
+---------------------------------------------------------- */
+/* ヘッダー部分：キャッチコピーとリードを横に並べて高さを抑え、開いた画面に自己紹介と代表作を収める */
+.home-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  padding-top: calc(var(--header-h) + clamp(24px, 3vw, 44px));
+  padding-bottom: clamp(20px, 2.2vw, 32px);
+}
+.home-head__catch { font-size: clamp(44px, 6.1vw, 88px); line-height: 1; }
+.home-head__lead {
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* ファーストビュー：左に自己紹介、右に代表作（トップに出すのは3つまで。4つ目以降は作品一覧で見せる） */
+.first-view {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding-bottom: var(--section-gap);
+}
+
+.about-panel {
+  display: grid;
+  gap: 18px;
+  padding: 28px 32px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-ink);
+}
+.about-panel__name { font-size: 30px; font-weight: 700; line-height: 1.4; }
+.about-panel__en {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--color-sub);
+}
+.about-panel__catch { font-size: 18px; font-weight: 700; line-height: 1.65; }
+.about-panel__text { font-size: 13px; line-height: 1.8; color: var(--color-sub); }
+
+.strengths { border-top: 1px solid var(--color-ink); }
+.strengths__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-line);
+}
+.strengths__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.6;
+  color: var(--color-accent);
+}
+.strengths__name {
+  grid-column: 1;
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.strengths__item .meter,
+.strengths__note { grid-column: 2; grid-row: 1 / 3; }
+.strengths__note { font-size: 12px; color: var(--color-sub); }
+.strengths__item--main {
+  padding-inline: 14px;
+  background: var(--color-ink);
+  border-bottom: 0;
+  color: var(--color-surface);
+}
+.strengths__item--main .strengths__label { color: var(--color-accent-on-dark); }
+.strengths__item--main .meter i { background: var(--color-sub); }
+.strengths__item--main .meter i.is-on { background: var(--color-accent-on-dark); }
+.strengths__item--approach .strengths__label { color: var(--color-sub); }
+.strengths__item--approach .strengths__name {
+  font-family: var(--font-ja);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.picks__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+}
+.picks__title { display: flex; align-items: baseline; gap: 14px; }
+.picks__title .title { font-size: 36px; line-height: 1; }
+.picks__count { font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--color-sub); }
+.picks__head .text-link { font-size: 15px; }
+
+/* 代表作の一覧：1行＝1作品。細い墨色の線をコマ枠に見立てる */
+.picks__list { border-top: 1px solid var(--color-ink); }
+.pick { border-bottom: 1px solid var(--color-ink); }
+.pick__link {
+  display: grid;
+  grid-template-columns: 54% minmax(0, 1fr);
+  gap: 24px;
   text-decoration: none;
 }
-.sheet__title {
+.pick__link:focus-visible { outline-offset: -3px; }
+.pick__body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: clamp(20px, 2.2vw, 32px);
-  border-right: 1px solid var(--color-ink);
+  gap: 4px;
+  padding: 16px 8px 16px 0;
 }
-.sheet__name {
-  margin-top: 4px;
-  font-size: clamp(32px, 3.6vw, 56px);
-  transition: color .2s;
-}
-.sheet__desc { font-size: 15px; font-weight: 500; line-height: 1.7; }
-.sheet__origin { font-size: 13px; color: var(--color-sub); }
-.sheet__more {
+.pick__body .scene { font-size: 11px; }
+.pick__name { font-size: clamp(26px, 2.4vw, 34px); transition: color .2s; }
+.pick__desc { font-size: 14px; font-weight: 500; line-height: 1.6; }
+.pick__origin { font-size: 12px; line-height: 1.6; color: var(--color-sub); }
+.pick__more {
   margin-top: auto;
-  padding-top: 16px;
+  padding-top: 8px;
   color: var(--color-accent);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 6px;
 }
-.sheet__more .arrow { display: inline-block; transition: transform .25s var(--ease); }
-.sheet__link:hover .sheet__name { color: var(--color-accent); }
-.sheet__link:hover .sheet__more { text-decoration-color: transparent; }
-.sheet__link:hover .sheet__more .arrow { transform: translateX(4px); }
-.sheet__link:focus-visible { outline-offset: -3px; }
+.pick__more .arrow { display: inline-block; transition: transform .25s var(--ease); }
+.pick__link:hover .pick__name { color: var(--color-accent); }
+.pick__link:hover .pick__more { text-decoration-color: transparent; }
+.pick__link:hover .pick__more .arrow { transform: translateX(4px); }
 
 /* 作品カード（作品詳細の「ほかの作品」で使う） */
 .work-card { display: block; text-decoration: none; }
@@ -377,17 +494,6 @@ ul, ol { padding: 0; list-style: none; }
 .work-card:hover .work-card__title { color: var(--color-accent); }
 .work-card__desc { font-size: 15px; font-weight: 500; line-height: 1.7; }
 .work-card__origin { margin-top: 4px; font-size: 13px; color: var(--color-sub); }
-
-/* 自己紹介の要約：左右非対称 */
-.statement {
-  display: grid;
-  grid-template-columns: 4fr 7fr;
-  gap: clamp(32px, 6vw, 96px);
-  padding-block: var(--section-gap);
-}
-.statement__body p { max-width: 34em; font-size: 17px; }
-.statement__body p + p { margin-top: 1.2em; }
-.statement__body .text-link { margin-top: 32px; }
 
 /* ----------------------------------------------------------
    6. Works
@@ -714,8 +820,8 @@ ul, ol { padding: 0; list-style: none; }
 ---------------------------------------------------------- */
 .profile {
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: clamp(32px, 6vw, 96px);
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
   padding-bottom: var(--section-gap);
 }
 .profile__name { font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; line-height: 1.4; }
@@ -728,46 +834,246 @@ ul, ol { padding: 0; list-style: none; }
   letter-spacing: .12em;
   color: var(--color-sub);
 }
+.profile__facts { margin-top: 24px; border-top: 1px solid var(--color-ink); }
+.profile__facts div { padding-block: 12px; border-bottom: 1px solid var(--color-line); }
+.profile__facts dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: var(--color-accent);
+}
+.profile__facts dd { font-size: 14px; font-weight: 500; line-height: 1.6; }
+.profile__body { display: grid; gap: 28px; align-content: start; }
+.profile__catch { font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; line-height: 1.5; }
 
-.process { counter-reset: step; border-top: 1px solid var(--color-ink); }
-.process li {
+/* 見出しの上に墨色の線を引いて、章の区切りにする */
+.chapter__head--rule { padding-top: 24px; border-top: 1px solid var(--color-ink); }
+
+/* できること */
+.meter-legend {
+  margin-bottom: 48px;
+  padding: 16px 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+}
+.meter-legend__title { font-size: 14px; font-weight: 700; }
+.meter-legend__title span { margin-left: 12px; font-size: 12px; font-weight: 400; color: var(--color-sub); }
+.meter-legend__scale { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 12px; }
+.meter-legend__scale li { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; }
+
+.main-skills {
   display: grid;
-  grid-template-columns: 4em 12em 1fr;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
   gap: 24px;
-  padding-block: 24px;
+  margin-bottom: 48px;
+}
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: clamp(28px, 3.4vw, 44px) clamp(24px, 3.4vw, 48px) clamp(32px, 3.4vw, 48px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+}
+.skill-card__top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.skill-card__badge {
+  padding: 2px 10px;
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+}
+.skill-card__level { display: inline-flex; align-items: center; gap: 10px; }
+.skill-card__level .meter i { width: 25px; height: 8px; }
+.skill-card__level > span { font-family: var(--font-mono); font-size: 12px; color: var(--color-sub); }
+.skill-card__name {
+  font-family: var(--font-title);
+  font-size: clamp(64px, 7.8vw, 112px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .02em;
+}
+.skill-card__name--sm { font-size: clamp(48px, 5vw, 72px); }
+.skill-card__desc { font-size: 16px; }
+.skill-card__list { border-top: 1px solid var(--color-line); }
+.skill-card__list li {
+  display: flex;
+  gap: 12px;
+  padding-block: 12px;
   border-bottom: 1px solid var(--color-line);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.skill-card__list li::before { content: "→"; font-family: var(--font-mono); font-size: 13px; color: var(--color-accent); }
+/* 一番の強み（Figma）は墨色の面で目立たせる */
+.skill-card--dark { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-surface); }
+.skill-card--dark .skill-card__badge { background: var(--color-accent-on-dark); color: var(--color-ink); }
+.skill-card--dark .skill-card__level > span { color: var(--color-sub-on-dark); }
+.skill-card--dark .meter i { background: var(--color-sub); }
+.skill-card--dark .meter i.is-on { background: var(--color-accent-on-dark); }
+.skill-card--dark .skill-card__list,
+.skill-card--dark .skill-card__list li { border-color: var(--color-sub); }
+.skill-card--dark .skill-card__list li::before { color: var(--color-accent-on-dark); }
+
+.skill-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-bottom: 48px;
+}
+.skill-tier__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-ink);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-sub);
+}
+.skill-tier__head span {
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--color-ink);
+}
+.skill-tier__list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--color-line);
+}
+.skill-row__name { font-size: 16px; font-weight: 500; line-height: 1.5; }
+.skill-row__name small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-sub);
+}
+.skill-areas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.skill-areas > p { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--color-sub); }
+
+/* AIとの取り組み方：墨色の帯で、ほかの章と分けて目立たせる */
+.with-ai {
+  padding-block: clamp(72px, 8vw, 96px) clamp(80px, 9vw, 120px);
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+.with-ai .chapter__head--rule { border-color: var(--color-sub); }
+.with-ai__stance {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: clamp(32px, 6vw, 80px);
+  margin-bottom: 56px;
+}
+.with-ai__statement { font-size: clamp(20px, 2vw, 28px); font-weight: 700; line-height: 1.7; }
+.with-ai__label {
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: var(--color-accent-on-dark);
+}
+.with-ai__tools dl div { padding-bottom: 12px; border-bottom: 1px solid var(--color-sub); }
+.with-ai__tools dl div + div { margin-top: 14px; }
+.with-ai__tools dt { font-family: var(--font-title); font-size: 20px; font-weight: 600; letter-spacing: .02em; }
+.with-ai__tools dd { font-size: 13px; color: var(--color-sub-on-dark); }
+.with-ai__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  counter-reset: ai-step;
+}
+.with-ai__steps li {
+  padding: 28px 28px 32px;
+  border: 1px solid var(--color-sub);
+  counter-increment: ai-step;
+}
+.with-ai__steps li::before {
+  content: counter(ai-step, decimal-leading-zero);
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-title);
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-accent-on-dark);
+}
+.with-ai__steps h3 { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.with-ai__steps p { margin-top: 14px; font-size: 14px; line-height: 1.85; color: var(--color-sub-on-dark); }
+.with-ai__example {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+  margin-top: 56px;
+  padding: 32px 40px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.with-ai__example-title { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.with-ai__example-title span {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: var(--color-accent);
+}
+.with-ai__example p:last-child { font-size: 15px; }
+
+.chapter--after-band { padding-top: var(--section-gap); }
+
+/* 制作の進め方：5つの工程を横に並べ、FigmaやAIを使う工程にタグを付ける */
+.process {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  counter-reset: step;
+}
+.process li {
+  padding: 20px 24px 0 0;
+  border-top: 1px solid var(--color-ink);
   counter-increment: step;
 }
 .process li::before {
   content: counter(step, decimal-leading-zero);
-  font-family: var(--font-mono);
-  font-size: 13px;
+  display: block;
+  font-family: var(--font-title);
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1;
   color: var(--color-accent);
-  padding-top: 4px;
 }
-.process h3 { font-size: 18px; font-weight: 700; }
-.process p { font-size: 15px; }
+.process h3 { margin-top: 12px; font-size: 18px; font-weight: 700; }
+.process p { margin-top: 12px; font-size: 14px; line-height: 1.8; color: var(--color-sub); }
+.process .tag { margin-top: 12px; }
 
-.skills {
+/* Webデザインを選んだ理由／これから：見出しを銅色にして、制作の進め方と区切る */
+.story {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(24px, 4vw, 48px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-bottom: calc(var(--section-gap) + 20px);
 }
-.skills h3 {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: .14em;
-  color: var(--color-sub);
-  padding-bottom: 10px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--color-ink);
-}
-.skills li { font-size: 15px; }
-.skills small {
-  margin-left: 8px;
-  font-size: 12px;
-  color: var(--color-sub);
+.story__item:first-child { padding-right: 56px; }
+.story__item + .story__item { padding-left: 56px; border-left: 1px solid var(--color-line); }
+.story__title {
+  margin-bottom: 28px;
+  padding-top: 24px;
+  border-top: 2px solid var(--color-accent);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .06em;
+  color: var(--color-accent);
 }
 
 /* ----------------------------------------------------------
@@ -799,8 +1105,19 @@ ul, ol { padding: 0; list-style: none; }
   .detail-info,
   .concept,
   .specimen,
-  .statement,
-  .profile { grid-template-columns: 1fr; }
+  .profile,
+  .first-view,
+  .main-skills,
+  .skill-tiers,
+  .with-ai__stance,
+  .story { grid-template-columns: 1fr; }
+  .home-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .first-view { gap: 48px; }
+  .with-ai__steps,
+  .process { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .story { gap: 56px; }
+  .story__item:first-child { padding-right: 0; }
+  .story__item + .story__item { padding-left: 0; border-left: 0; }
 }
 
 @media (max-width: 768px) {
@@ -814,10 +1131,9 @@ ul, ol { padding: 0; list-style: none; }
 
   .other-works__list { grid-template-columns: 1fr; gap: 40px; }
   /* スマホでは、横長の画像を上、作品名を下に置く */
-  .sheet__link { grid-template-columns: 1fr; }
-  .sheet__image { order: -1; }
-  .sheet__title { border-right: 0; border-top: 1px solid var(--color-ink); gap: 4px; }
-  .sheet__more { padding-top: 10px; }
+  .pick__link { grid-template-columns: 1fr; gap: 0; }
+  .pick__body { padding: 16px 0 20px; }
+  .about-panel { padding: 24px 20px; }
 
   .annot,
   .annot--flip { grid-template-columns: 1fr; gap: 24px; }
@@ -826,9 +1142,17 @@ ul, ol { padding: 0; list-style: none; }
   .annot__note { padding: 14px 16px 16px 48px; }
   .annot__note::before { left: 14px; top: 16px; }
 
-  .process li { grid-template-columns: 3em 1fr; }
-  .process li p { grid-column: 2; }
-  .skills { grid-template-columns: 1fr; }
+  .with-ai__steps,
+  .process,
+  .with-ai__example { grid-template-columns: 1fr; }
+  .with-ai__example { gap: 12px; padding: 24px 20px; }
+  .with-ai__steps li { padding: 20px 20px 24px; }
+  .skill-card__badge,
+  .skill-card__level > span { white-space: nowrap; }
+  .skill-card__level { gap: 8px; }
+  .skill-card__level .meter i { width: 16px; height: 6px; }
+  .meter-legend { padding: 14px 16px; }
+  .meter-legend__title span { display: block; margin-left: 0; }
   .credits { gap: 18px; }
   .credits div { grid-template-columns: 1fr; gap: 2px; }
   .credits dt,

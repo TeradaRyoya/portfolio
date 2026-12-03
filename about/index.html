@@ -32,54 +32,163 @@
     </div>
 
     <section class="container profile">
-      <p class="profile__name">寺田 凌也<span>Ryoya Terada</span></p>
-      <div class="prose">
-        <p>KADOKAWAドワンゴ情報工科学院の2年生です（2028年3月卒業予定）。Webデザインとフロントエンドを学んでいます。</p>
-        <p>デザインを考えるときは、まず「誰が使うのか」を思い浮かべるところから始めます。高級車を探す人と、パソコンが苦手なシニアとでは、心地よい色も、読みやすい文字の大きさも違います。</p>
-        <p>デザインで終わらせず自分でコーディングまで行うのは、迷わず使えるか、気持ちよく動くかまで確かめたいからです。</p>
+      <div class="profile__meta">
+        <p class="profile__name">寺田 凌也<span>Ryoya Terada</span></p>
+        <dl class="profile__facts">
+          <div><dt>SCHOOL</dt><dd>KADOKAWAドワンゴ情報工科学院 2年</dd></div>
+          <div><dt>GRADUATE</dt><dd>2028年3月 卒業予定</dd></div>
+          <div><dt>ROLE</dt><dd>UIデザイン × フロントエンド</dd></div>
+        </dl>
+      </div>
+      <div class="profile__body">
+        <p class="profile__catch">Figmaで設計し、<br>自分の手でコードにするデザイナーです。</p>
+        <ul class="chips" aria-label="強み">
+          <li class="chip chip--main">Figma</li>
+          <li class="chip chip--main">HTML / CSS</li>
+          <li class="chip chip--outline">AIと協働する制作</li>
+        </ul>
+        <div class="prose">
+          <p>KADOKAWAドワンゴ情報工科学院の2年生です。Webデザインとフロントエンドを学んでいます。</p>
+          <p>デザインを考えるときは、まず「誰が使うのか」を思い浮かべるところから始めます。高級車を探す人と、パソコンが苦手なシニアとでは、心地よい色も、読みやすい文字の大きさも違います。</p>
+          <p>デザインで終わらせず自分でコーディングまで行うのは、迷わず使えるか、気持ちよく動くかまで確かめたいからです。</p>
+        </div>
       </div>
     </section>
 
-    <section class="container chapter">
-      <div class="chapter__head">
-        <h2 class="chapter__title">Webデザインを選んだ理由</h2>
+    <section class="container chapter" aria-labelledby="skills-title">
+      <div class="chapter__head chapter__head--rule">
+        <h2 id="skills-title" class="chapter__title">できること</h2>
+        <p class="chapter__lead">一番の強みは、Figmaで設計したものを、そのままHTML / CSSで形にできることです。</p>
       </div>
-      <div class="prose">
-        <p>高校から大学まで、Adobeのソフトでポスターや動画を作るのを楽しんできました。ただ、ポスターや動画は見てもらうだけのものなので、本当に見る人に合っているのかを、見た人も作った自分も確かめにくく、不安に思うことが多くありました。</p>
-        <p>専門学校でデザインを学び直すなかで、Webサイトやアプリをデザインする機会が多くありました。そこで、見た目だけでなく「分かりやすく、使いやすい」ことの大切さを、作っている自分自身でも確かめられるようになりました。これが、Webやアプリのデザインに興味を持ったきっかけです。</p>
+
+      <div class="meter-legend">
+        <p class="meter-legend__title">メーターの見方<span>スキルの強さ（習熟度）を5段階で表しています</span></p>
+        <ul class="meter-legend__scale">
+          <li><span class="meter" role="img" aria-label="5段階中5"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>仕事として任せられる</li>
+          <li><span class="meter" role="img" aria-label="5段階中4"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i></span>迷わず使いこなせる</li>
+          <li><span class="meter" role="img" aria-label="5段階中3"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i></span>一人で制作に使える</li>
+          <li><span class="meter" role="img" aria-label="5段階中2"><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i></span>基本の操作ができる</li>
+          <li><span class="meter" role="img" aria-label="5段階中1"><i class="is-on"></i><i></i><i></i><i></i><i></i></span>学習中</li>
+        </ul>
+      </div>
+
+      <div class="main-skills">
+        <article class="skill-card skill-card--dark">
+          <div class="skill-card__top"><span class="skill-card__badge">MAIN SKILL</span><span class="skill-card__level"><span class="meter" role="img" aria-label="Figma：5段階中5"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span><span>5 / 5</span></span></div>
+          <h3 class="skill-card__name">Figma</h3>
+          <p class="skill-card__desc">制作のいちばん中心にあるツールです。画面をつくるだけでなく、コンポーネントや変数で「ルール」を決め、そのまま実装に渡せるデザインデータに整えるところまで行います。</p>
+          <ul class="skill-card__list">
+            <li>ワイヤーフレームから高精度なUIデザインまで</li>
+            <li>コンポーネント・バリアントの設計</li>
+            <li>オートレイアウトと変数（色・余白）でのルールづくり</li>
+            <li>プロトタイプで動きと画面遷移を確認</li>
+            <li>Dev Mode / MCPでコードへ受け渡し</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <div class="skill-card__top"><span class="skill-card__badge">MAIN SKILL</span><span class="skill-card__level"><span class="meter" role="img" aria-label="HTML / CSS：5段階中4"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i></span><span>4 / 5</span></span></div>
+          <h3 class="skill-card__name skill-card__name--sm">HTML / CSS</h3>
+          <p class="skill-card__desc">Figmaで決めたルールを、CSS変数にしてそのまま再現します。PCとスマホの両方で確かめながら組み立てます。</p>
+          <ul class="skill-card__list">
+            <li>レスポンシブ対応</li>
+            <li>CSS変数によるデザインルールの再現</li>
+            <li>見出し構造・フォーカスなどアクセシビリティへの配慮</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="skill-tiers">
+        <div class="skill-tier">
+          <h3 class="skill-tier__head"><span>GOOD</span>一人で制作に使える</h3>
+          <ul class="skill-tier__list">
+            <li><span class="skill-row__name">JavaScript</span><span class="meter" role="img" aria-label="JavaScript：5段階中3"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i></span></li>
+            <li><span class="skill-row__name">Illustrator</span><span class="meter" role="img" aria-label="Illustrator：5段階中4"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i></span></li>
+            <li><span class="skill-row__name">Photoshop</span><span class="meter" role="img" aria-label="Photoshop：5段階中3"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i></span></li>
+          </ul>
+        </div>
+        <div class="skill-tier">
+          <h3 class="skill-tier__head"><span>BASIC</span>基本的な操作ができる</h3>
+          <ul class="skill-tier__list">
+            <li><span class="skill-row__name">jQuery</span><span class="meter" role="img" aria-label="jQuery：5段階中3"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i></span></li>
+            <li><span class="skill-row__name">Python</span><span class="meter" role="img" aria-label="Python：5段階中2"><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i></span></li>
+            <li><span class="skill-row__name">Premiere Pro<small>独学</small></span><span class="meter" role="img" aria-label="Premiere Pro：5段階中3"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i></span></li>
+            <li><span class="skill-row__name">After Effects<small>独学</small></span><span class="meter" role="img" aria-label="After Effects：5段階中2"><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i></span></li>
+          </ul>
+        </div>
+        <div class="skill-tier">
+          <h3 class="skill-tier__head"><span>LEARNING</span>いま学習中</h3>
+          <ul class="skill-tier__list">
+            <li><span class="skill-row__name">React<small>学習中</small></span><span class="meter" role="img" aria-label="React：5段階中1"><i class="is-on"></i><i></i><i></i><i></i><i></i></span></li>
+            <li><span class="skill-row__name">Next.js<small>学習中</small></span><span class="meter" role="img" aria-label="Next.js：5段階中1"><i class="is-on"></i><i></i><i></i><i></i><i></i></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill-areas">
+        <p>対応できる領域</p>
+        <ul class="chips">
+          <li class="chip">Webサイト</li>
+          <li class="chip">アプリのUI</li>
+          <li class="chip">ポスター・チラシ</li>
+          <li class="chip">動画編集</li>
+        </ul>
       </div>
     </section>
 
-    <section class="container chapter">
-      <div class="chapter__head">
-        <h2 class="chapter__title">これから</h2>
-      </div>
-      <div class="prose">
-        <p>画面のデザインをしながら、エンジニアとしても実装まで担える仕事に就きたいと考えています。フロントエンドを作っていると、裏側（バックエンド）の仕組みや意図を理解しなければならない場面が多くあります。これからはバックエンドの理解も深めていきたいです。</p>
+    <section class="with-ai" aria-labelledby="ai-title">
+      <div class="container">
+        <div class="chapter__head chapter__head--rule">
+          <h2 id="ai-title" class="chapter__title">AIとの取り組み方</h2>
+        </div>
+        <div class="with-ai__stance">
+          <p class="with-ai__statement">AIは「代わりに作ってもらう道具」ではなく、<br>考えを広げて、手を速くする相棒。<br>最後に決めて、確かめるのは自分です。</p>
+          <div class="with-ai__tools">
+            <p class="with-ai__label">USING</p>
+            <dl>
+              <div><dt>Claude / Claude Code</dt><dd>構成の壁打ち・実装の補助</dd></div>
+              <div><dt>Figma MCP</dt><dd>デザインデータをコードへ受け渡し</dd></div>
+            </dl>
+          </div>
+        </div>
+        <ol class="with-ai__steps">
+          <li><h3>壁打ちする</h3><p>設計の前に、ターゲットや構成案をAIと出し合います。自分だけでは思いつかない視点を集めてから、決めるのは自分です。</p></li>
+          <li><h3>任せる範囲を決める</h3><p>調べものや定型的なコードはAIに任せ、色・余白・言葉づかいなど「伝わり方」に関わる判断は自分で行います。</p></li>
+          <li><h3>読んで、確かめる</h3><p>AIが書いたコードは読んで理解してから使います。ブラウザで表示し、見た目と動きを自分の目で確認します。</p></li>
+          <li><h3>ふりかえる</h3><p>うまくいった指示や失敗したやり取りを記録し、次の制作の進め方に活かしています。</p></li>
+        </ol>
+        <div class="with-ai__example">
+          <p class="with-ai__example-title"><span>EXAMPLE</span>このポートフォリオでは</p>
+          <p>Figmaで作ったデザインガイドラインをFigma MCP経由でClaude Codeに読み込ませ、実装のたたき台をつくりました。その後、文字組みや余白、動きのタイミングは自分で一つずつ調整し、PCとスマホの両方で確認しています。</p>
+        </div>
       </div>
     </section>
 
-    <section class="container chapter">
-      <div class="chapter__head">
-        <h2 class="chapter__title">制作の進め方</h2>
+    <section class="container chapter chapter--after-band" aria-labelledby="process-title">
+      <div class="chapter__head chapter__head--rule">
+        <h2 id="process-title" class="chapter__title">制作の進め方</h2>
       </div>
       <ol class="process">
-        <li><h3>相手を知る</h3><p>誰が、どんな場面で使うのかを整理します。不安や迷いがどこにあるかを考えます。</p></li>
-        <li><h3>設計する</h3><p>伝える順番と、ページの構成を決めます。何を一番に見せるかをここで決めます。</p></li>
-        <li><h3>デザインする</h3><p>色や書体、余白のルールを決め、ひとつずつ理由を持たせます。</p></li>
-        <li><h3>コードにする</h3><p>決めたルールをそのままCSSの変数にして、デザインと実装がずれないようにします。</p></li>
-        <li><h3>確かめる</h3><p>実際に画面に表示し、迷う場所や読みにくい場所がないかを直します。このポートフォリオは、PCとスマホの両方で確かめながら作りました。</p></li>
+        <li><h3>相手を知る</h3><p>誰が、どんな場面で使うのかを整理し、不安や迷いがどこにあるかを考えます。</p></li>
+        <li><h3>設計する</h3><p>伝える順番とページの構成を決めます。何を一番に見せるかをここで決めます。</p><span class="tag">AIと壁打ち</span></li>
+        <li><h3>デザインする</h3><p>Figmaで色や書体、余白のルールを決め、ひとつずつ理由を持たせます。</p><span class="tag">Figma</span></li>
+        <li><h3>コードにする</h3><p>決めたルールをCSS変数にして、デザインと実装がずれないようにします。</p><span class="tag">AIで補助</span></li>
+        <li><h3>確かめる</h3><p>実際に表示し、迷う場所や読みにくい場所がないかを直します。</p></li>
       </ol>
     </section>
 
-    <section class="container chapter">
-      <div class="chapter__head">
-        <h2 class="chapter__title">できること</h2>
+    <section class="container story">
+      <div class="story__item">
+        <h2 class="story__title">Webデザインを選んだ理由</h2>
+        <div class="prose">
+          <p>高校から大学まで、Adobeのソフトでポスターや動画を作るのを楽しんできました。ただ、ポスターや動画は見てもらうだけのものなので、本当に見る人に合っているのかを、見た人も作った自分も確かめにくく、不安に思うことが多くありました。</p>
+          <p>専門学校でデザインを学び直すなかで、Webサイトやアプリをデザインする機会が多くありました。そこで、見た目だけでなく「分かりやすく、使いやすい」ことの大切さを、作っている自分自身でも確かめられるようになりました。これが、Webやアプリのデザインに興味を持ったきっかけです。</p>
+        </div>
       </div>
-      <div class="skills">
-        <div><h3>DESIGN</h3><ul><li>Webデザイン</li><li>アプリのUIデザイン</li><li>ポスター・チラシ</li></ul></div>
-        <div><h3>CODING</h3><ul><li>HTML / CSS</li><li>JavaScript</li><li>jQuery</li><li>Python</li><li>React・Next.js<small>学習中</small></li></ul></div>
-        <div><h3>TOOLS</h3><ul><li>Figma</li><li>Illustrator</li><li>Photoshop</li><li>After Effects<small>独学</small></li><li>Premiere Pro<small>独学</small></li></ul></div>
+      <div class="story__item">
+        <h2 class="story__title">これから</h2>
+        <div class="prose">
+          <p>画面のデザインをしながら、エンジニアとしても実装まで担える仕事に就きたいと考えています。フロントエンドを作っていると、裏側（バックエンド）の仕組みや意図を理解しなければならない場面が多くあります。これからはバックエンドの理解も深めていきたいです。</p>
+        </div>
       </div>
     </section>
   </main>
