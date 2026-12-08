@@ -3,6 +3,7 @@
 //  1. ヘッダー：下スクロールで隠し、上スクロールで表示
 //  2. 注釈付きの画像：点から解説へ引き出し線を描く（769px以上）
 //  3. 作品の一覧（トップ・作品一覧）：劇場の暗転とカメラのパン（ホバーできる端末だけ）
+//  4. トップの入場演出：ファインダー → 砂嵐の残る画面がフェードインして鮮明になる
 // ==========================================================
 
 document.documentElement.classList.add('js');
@@ -152,3 +153,99 @@ document.querySelectorAll('[data-pan-list]').forEach((workList) => {
     row.addEventListener('focusout', (e) => { if (!row.contains(e.relatedTarget)) stop(); });
   });
 });
+
+// ----------------------------------------------------------
+// 4. トップの入場演出
+//  ・このタブで初めてトップを開いたときだけ（index.html の <head> で判定し、html に is-intro を付ける）
+//  ・動きの時間はCSS（12. Intro）が持ち、ここでは砂嵐とタイムコードを描いて、終わったら片付ける
+//  ・クリック、キー操作、スクロールでいつでも飛ばせる
+// ----------------------------------------------------------
+const INTRO_END = 2600; // 砂嵐が消えきるまで（ms）
+const INTRO_FPS = 24;   // タイムコードと砂嵐を更新する速さ
+
+function playIntro() {
+  const root = document.documentElement;
+  try { sessionStorage.setItem('introSeen', '1'); } catch (e) { /* 記録できなくても再生はする */ }
+
+  const intro = document.createElement('div');
+  intro.className = 'intro';
+  intro.setAttribute('aria-hidden', 'true');
+  intro.innerHTML = `
+    <div class="intro__black"></div>
+    <canvas class="intro__noise"></canvas>
+    <div class="intro__hud">
+      <span class="intro__corner intro__corner--tl"></span><span class="intro__corner intro__corner--tr"></span>
+      <span class="intro__corner intro__corner--bl"></span><span class="intro__corner intro__corner--br"></span>
+      <p class="intro__rec"><i></i>REC</p>
+      <p class="intro__tc"><span>00:00:00:00</span><small>24 FPS</small></p>
+      <div class="intro__slate"><p><span>SCENE 00</span><span>TAKE 1</span></p><p>PORTFOLIO — RYOYA TERADA</p></div>
+      <p class="intro__hint">CLICK TO SKIP</p>
+    </div>`;
+  document.body.append(intro);
+  // 黒い画面を演出側に引き継ぎ、ページのピント合わせを始める
+  root.classList.add('is-intro-play');
+  root.classList.remove('is-intro');
+
+  // 砂嵐：画面の半分の解像度で数コマ分を先に作り、順番に映す（毎回作るより軽い）
+  const canvas = intro.querySelector('.intro__noise');
+  const ctx = canvas.getContext('2d');
+  canvas.width = Math.ceil(window.innerWidth / 2);
+  canvas.height = Math.ceil(window.innerHeight / 2);
+  const frames = Array.from({ length: 6 }, () => {
+    const img = ctx.createImageData(canvas.width, canvas.height);
+    const px = new Uint32Array(img.data.buffer);
+    for (let i = 0; i < px.length; i++) {
+      const v = (Math.random() * 256) | 0;
+      px[i] = 0xff000000 | (v << 16) | (v << 8) | v; // 灰色の粒（不透明）
+    }
+    return img;
+  });
+
+  const tc = intro.querySelector('.intro__tc span');
+  const pad = (n) => String(n).padStart(2, '0');
+  const start = performance.now();
+  let lastFrame = -1;
+  let raf = 0;
+  let done = false;
+
+  const tick = (now) => {
+    const f = Math.floor(((now - start) / 1000) * INTRO_FPS);
+    if (f !== lastFrame) {
+      lastFrame = f;
+      ctx.putImageData(frames[f % frames.length], 0, 0);
+      tc.textContent = `00:00:${pad(Math.floor(f / INTRO_FPS))}:${pad(f % INTRO_FPS)}`;
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+
+  const cleanup = () => {
+    cancelAnimationFrame(raf);
+    intro.remove();
+    root.classList.remove('is-intro-play');
+    removeEventListener('keydown', skip);
+    removeEventListener('wheel', skip);
+    removeEventListener('touchstart', skip);
+  };
+  const finish = () => {
+    if (done) return;
+    done = true;
+    cleanup();
+  };
+  function skip() {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    root.classList.remove('is-intro-play'); // ぼかしをすぐ外す
+    intro.classList.add('is-skipping');
+    setTimeout(cleanup, 350);
+  }
+
+  const timer = setTimeout(finish, INTRO_END);
+  intro.addEventListener('pointerdown', skip);
+  addEventListener('keydown', skip);
+  addEventListener('wheel', skip, { passive: true });
+  addEventListener('touchstart', skip, { passive: true });
+}
+
+if (document.documentElement.classList.contains('is-intro')) playIntro();

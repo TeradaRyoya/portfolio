@@ -9,6 +9,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // 入場演出：このタブで初めてトップを開いたときだけ再生する（動きを減らす設定では再生しない）
+    // 中身が一瞬見えてから暗転しないよう、CSSより先に判定して黒い画面を出しておく
+    try {
+      if (!sessionStorage.getItem('introSeen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('is-intro');
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body class="page-home">
 
